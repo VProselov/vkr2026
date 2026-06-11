@@ -1,0 +1,476 @@
+// Импорт шрифта
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+$primary-gradient: linear-gradient(135deg, #4f46e5, #7c3aed);
+$text-dark: #1f2937;
+$text-muted: #6b7280;
+$border-light: #e5e7eb;
+$success-green: #10b981;
+$warning-orange: #f59e0b;
+$info-teal: #06b6d4;
+$rose-pink: #ec4899;
+
+.dashboard-container {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(145deg, #f9fafb 0%, #f0f2f5 100%);
+  min-height: 100vh;
+  padding: 1.5rem 0 3rem;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+// Modern header
+.modern-header {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  border-radius: 32px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: all 0.3s;
+}
+
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(79, 70, 229, 0.15);
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4f46e5;
+  margin-bottom: 12px;
+}
+
+.gradient-text {
+  background: $primary-gradient;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.btn-refresh {
+  background: white;
+  border: 1px solid $border-light;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+  cursor: pointer;
+  &:hover {
+    background: #4f46e5;
+    color: white;
+    transform: rotate(90deg);
+    border-color: #4f46e5;
+  }
+}
+
+// Glass card for form
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+}
+
+.card-header-modern {
+  padding: 1rem 1.5rem;
+  background: rgba(79, 70, 229, 0.05);
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  i {
+    margin-right: 6px;
+    color: #4f46e5;
+  }
+}
+
+.card-body-modern {
+  padding: 1.5rem;
+}
+
+// Form elements
+.form-label-modern {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input-icon-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+.modern-input, .modern-select {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1px solid $border-light;
+  border-radius: 60px;
+  font-size: 0.9rem;
+  background: white;
+  transition: all 0.2s;
+  outline: none;
+  font-family: inherit;
+  &:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  }
+}
+
+.modern-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+.btn-add {
+  background: $primary-gradient;
+  border: none;
+  border-radius: 60px;
+  padding: 0.75rem;
+  font-weight: 600;
+  color: white;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Stat card large (calories)
+.stat-card-large {
+  background: white;
+  border-radius: 32px;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.stat-icon-large {
+  width: 70px;
+  height: 70px;
+  background: rgba(245, 158, 11, 0.15);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #f59e0b;
+}
+
+.stat-content-large {
+  flex: 1;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.stat-value-large {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #111827;
+  .stat-unit {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #6b7280;
+  }
+}
+
+.stat-goal {
+  font-size: 0.8rem;
+  color: #6b7280;
+  display: block;
+  margin-top: 4px;
+}
+
+.progress-modern {
+  background: #e5e7eb;
+  border-radius: 60px;
+  height: 32px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.8rem;
+  transition: width 0.5s ease;
+}
+
+// Macro cards
+.macro-card {
+  background: white;
+  border-radius: 28px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.2s;
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.05);
+  i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  h5 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #64748b;
+    margin: 0;
+  }
+  h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0.5rem 0 0;
+    span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #6b7280;
+    }
+  }
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.macro-protein i { color: #10b981; }
+.macro-fat i { color: #f59e0b; }
+.macro-carbs i { color: #06b6d4; }
+
+// Entries card
+.entries-card {
+  background: white;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05);
+}
+
+.entries-header {
+  padding: 1rem 1.5rem;
+  background: #f9fafb;
+  font-weight: 600;
+  border-bottom: 1px solid #eef2f7;
+  i {
+    margin-right: 8px;
+    color: #4f46e5;
+  }
+  .badge-count {
+    background: #e5e7eb;
+    padding: 2px 8px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    margin-left: 8px;
+  }
+}
+
+.entries-body {
+  padding: 0;
+}
+
+.empty-entries {
+  text-align: center;
+  padding: 3rem;
+  color: #9ca3af;
+  i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.entry-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f0f2f5;
+  transition: background 0.15s;
+  &:hover {
+    background: #f9fafb;
+  }
+}
+
+.entry-info {
+  .entry-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .entry-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+}
+
+.meal-badge {
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.meal-завтрак { background: #fef3c7; color: #b45309; }
+.meal-обед { background: #d1fae5; color: #065f46; }
+.meal-ужин { background: #e0e7ff; color: #3730a3; }
+.meal-перекус { background: #ffe4e6; color: #9f1239; }
+
+.entry-weight {
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+
+.entry-stats {
+  text-align: right;
+  .entry-calories {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #1f2937;
+    span {
+      font-weight: 400;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+  }
+  .entry-nutrients {
+    font-size: 0.7rem;
+    display: flex;
+    gap: 8px;
+    color: #6b7280;
+  }
+}
+
+// Skeletons
+.skeleton-container {
+  animation: fadeIn 0.3s;
+}
+.skeleton-header {
+  height: 100px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 32px;
+  margin-bottom: 24px;
+}
+.skeleton-stat {
+  height: 200px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 32px;
+}
+.skeleton-macros {
+  height: 200px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 32px;
+}
+.skeleton-entries {
+  height: 300px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 32px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  .gradient-text {
+    font-size: 1.5rem;
+  }
+  .stat-card-large {
+    flex-direction: column;
+    text-align: center;
+  }
+  .stat-icon-large {
+    margin: 0 auto;
+  }
+  .entry-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .entry-stats {
+    text-align: left;
+    width: 100%;
+  }
+  .card-body-modern {
+    padding: 1rem;
+  }
+}

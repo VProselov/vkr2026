@@ -1,0 +1,347 @@
+// Общие переменные
+$primary-gradient: linear-gradient(135deg, #4f46e5, #7c3aed);
+$success-gradient: linear-gradient(135deg, #10b981, #059669);
+$warning-gradient: linear-gradient(135deg, #f59e0b, #d97706);
+$text-dark: #1f2937;
+$text-muted: #6b7280;
+$border-light: #e5e7eb;
+
+.products-container {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(145deg, #f9fafb 0%, #f0f2f5 100%);
+  min-height: 100vh;
+  padding: 1.5rem 0 3rem;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+// Современный хедер
+.modern-header {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  border-radius: 32px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(79, 70, 229, 0.15);
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4f46e5;
+  margin-bottom: 12px;
+}
+
+.gradient-text {
+  background: $primary-gradient;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.btn-add-product {
+  background: $primary-gradient;
+  border: none;
+  border-radius: 60px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  color: white;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+  }
+}
+
+.search-wrapper {
+  position: relative;
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+  }
+  .search-input {
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    border-radius: 60px;
+    border: 1px solid $border-light;
+    background: white;
+    width: 280px;
+    transition: all 0.2s;
+    &:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+  }
+}
+
+// Стеклянные карточки для форм
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+}
+
+.card-header-modern {
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  i {
+    margin-right: 6px;
+  }
+  &.bg-success-gradient {
+    background: $success-gradient;
+    color: white;
+  }
+  &.bg-warning-gradient {
+    background: $warning-gradient;
+    color: white;
+  }
+}
+
+.card-body-modern {
+  padding: 1.5rem;
+}
+
+.form-label-modern {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input-icon-wrapper {
+  position: relative;
+  .input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    pointer-events: none;
+  }
+  .modern-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid $border-light;
+    border-radius: 60px;
+    font-size: 0.9rem;
+    background: white;
+    transition: all 0.2s;
+    &:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+      outline: none;
+    }
+  }
+}
+
+.btn-save, .btn-cancel {
+  border-radius: 60px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 600;
+  border: none;
+  transition: all 0.2s;
+}
+.btn-save {
+  background: $primary-gradient;
+  color: white;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  }
+}
+.btn-cancel {
+  background: #e5e7eb;
+  color: #374151;
+  &:hover {
+    background: #d1d5db;
+  }
+}
+
+// Сетка продуктов
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: 28px;
+  padding: 1.25rem;
+  position: relative;
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f0f2f5;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    border-color: #e5e7eb;
+  }
+}
+
+.product-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #f3f4f6;
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 30px;
+  color: #6b7280;
+}
+
+.product-name {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  padding-right: 80px;
+  color: $text-dark;
+}
+
+.product-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    i {
+      width: 20px;
+      color: #4f46e5;
+    }
+    small {
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+  }
+}
+
+.product-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #f0f2f5;
+  padding-top: 1rem;
+  .action-btn {
+    border: none;
+    background: transparent;
+    width: 36px;
+    height: 36px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    &.edit {
+      color: #4f46e5;
+      &:hover {
+        background: rgba(79, 70, 229, 0.1);
+      }
+    }
+    &.delete {
+      color: #ef4444;
+      &:hover {
+        background: rgba(239, 68, 68, 0.1);
+      }
+    }
+  }
+}
+
+// Скелетоны
+.skeleton-products {
+  .skeleton-product-card {
+    height: 200px;
+    background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 28px;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+// Пустое состояние
+.empty-state {
+  padding: 3rem;
+  text-align: center;
+  i {
+    font-size: 3rem;
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+  }
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: $text-dark;
+  }
+  p {
+    color: $text-muted;
+  }
+}
+
+// Анимация появления
+.animate-fade-up {
+  animation: fadeUp 0.5s ease-out forwards;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Адаптивность
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  .modern-header {
+    padding: 1rem;
+  }
+  .gradient-text {
+    font-size: 1.5rem;
+  }
+  .search-wrapper .search-input {
+    width: 200px;
+  }
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}

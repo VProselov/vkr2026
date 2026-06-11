@@ -1,0 +1,104 @@
+/* Унификация с dashboard */
+
+.card {
+  border: none;
+  border-radius: 22px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.06);
+
+  overflow: hidden;
+}
+
+.card-header {
+  border-bottom: 1px solid #eef2f7;
+  padding: 18px 24px;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+/* поля как в dashboard */
+
+.form-control,
+.form-select {
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid #dbe4ee;
+
+  padding-left: 14px;
+  padding-right: 14px;
+
+  font-size: 0.95rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+
+  box-shadow:
+    0 0 0 4px rgba(13, 110, 253, 0.12);
+}
+
+/* кнопка как в dashboard */
+
+.add-btn {
+  height: 52px;
+  border-radius: 14px;
+  min-width: 220px;
+  font-weight: 600;
+}
+
+/* заголовок как dashboard */
+
+.dashboard-title {
+  letter-spacing: -1px;
+}
+/* ЕДИНЫЙ РАЗМЕР ПОЛЕЙ */
+
+.form-row {
+  align-items: stretch;
+}
+
+.uniform-field {
+  width: 100%;
+
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+
+  box-sizing: border-box;
+
+  border-radius: 14px;
+
+  border: 1px solid #dbe4ee;
+
+  padding-left: 14px;
+  padding-right: 14px;
+
+  font-size: 0.95rem;
+}
+
+/* одинаковое поведение focus */
+
+.uniform-field:focus {
+  border-color: #0d6efd;
+
+  box-shadow:
+    0 0 0 4px rgba(13, 110, 253, 0.12);
+}
+
+/* убираем разницу select/input */
+
+select.uniform-field {
+  appearance: none;
+  background-color: white;
+}
+
+/* выравнивание колонок */
+
+.form-row .col-md-6 {
+  display: flex;
+  flex-direction: column;
+}

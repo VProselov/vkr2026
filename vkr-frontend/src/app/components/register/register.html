@@ -1,0 +1,79 @@
+<div class="register-wrapper">
+  <div class="glass-card">
+    <div class="brand">
+      <div class="logo-icon">
+        <i class="bi bi-journal-bookmark-fill"></i>
+      </div>
+      <h1 class="brand-title">Calory<span class="gradient-text">Log</span></h1>
+      <p class="brand-subtitle">Создайте аккаунт для контроля питания</p>
+    </div>
+
+    <div *ngIf="error" class="alert-message error">
+      <i class="bi bi-exclamation-triangle-fill"></i> {{ error }}
+    </div>
+    <div *ngIf="success" class="alert-message success">
+      <i class="bi bi-check-circle-fill"></i> {{ success }}
+    </div>
+
+    <form (ngSubmit)="onRegister()" class="register-form">
+      <div class="input-group">
+        <i class="bi bi-person input-icon"></i>
+        <input type="text"
+               class="modern-input"
+               placeholder="Имя пользователя"
+               [(ngModel)]="registerData.username"
+               name="username"
+               required>
+      </div>
+
+      <div class="input-group">
+        <i class="bi bi-card-text input-icon"></i>
+        <input type="text"
+               class="modern-input"
+               placeholder="ФИО"
+               [(ngModel)]="registerData.fullName"
+               name="fullName"
+               required>
+      </div>
+
+      <div class="input-group">
+        <i class="bi bi-envelope input-icon"></i>
+        <input type="email"
+               class="modern-input"
+               placeholder="Email"
+               [(ngModel)]="registerData.email"
+               name="email"
+               required>
+      </div>
+
+      <div class="input-group">
+        <i class="bi bi-lock input-icon"></i>
+        <input [type]="showPassword ? 'text' : 'password'"
+               class="modern-input"
+               placeholder="Пароль"
+               [(ngModel)]="registerData.password"
+               name="password"
+               required>
+        <i class="bi toggle-password"
+           [class.bi-eye]="!showPassword"
+           [class.bi-eye-slash]="showPassword"
+           (click)="togglePassword()"></i>
+      </div>
+
+      <button type="submit" class="btn-register" [disabled]="loading">
+        <span *ngIf="!loading">Зарегистрироваться</span>
+        <div *ngIf="loading" class="spinner"></div>
+      </button>
+
+      <div class="login-prompt">
+        Уже есть аккаунт? <a routerLink="/login">Войти</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="bg-decoration">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+</div>

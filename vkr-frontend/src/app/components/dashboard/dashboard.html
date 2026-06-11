@@ -1,0 +1,186 @@
+<div class="dashboard-container">
+  <div class="container mt-4">
+
+    <!-- Шапка с градиентом -->
+    <div class="modern-header mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="title-section">
+          <div class="welcome-badge">
+            <i class="bi bi-calendar-heart-fill"></i> Сегодня
+          </div>
+          <h1 class="gradient-text">{{ dailySummary?.date | date:'dd MMMM yyyy' }}</h1>
+          <p class="text-muted mt-2">Ваш дневник питания за сегодня</p>
+        </div>
+        <button class="btn-refresh" (click)="loadTodaySummary()" title="Обновить">
+          <i class="bi bi-arrow-repeat"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Форма добавления приёма пищи (стеклянная карточка) -->
+    <div class="glass-card mb-5 animate-fade-up">
+      <div class="card-header-modern">
+        <i class="bi bi-plus-circle-fill"></i> Добавить приём пищи
+      </div>
+      <div class="card-body-modern">
+        <div class="row g-4">
+          <div class="col-md-3">
+            <label class="form-label-modern">Поиск продукта</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-search input-icon"></i>
+              <input type="text"
+                     class="modern-input"
+                     placeholder="Например: курица..."
+                     [(ngModel)]="searchQuery"
+                     (ngModelChange)="searchProducts()">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label-modern">Продукт</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-box-seam input-icon"></i>
+              <select class="modern-select" [(ngModel)]="selectedProductId">
+                <option value="" disabled selected>Выберите продукт...</option>
+                <option *ngFor="let p of products" [value]="p.id">
+                  {{ p.name }} ({{ p.caloriesPer100g }} ккал)
+                </option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label-modern">Вес (г)</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-rulers input-icon"></i>
+              <input type="number"
+                     class="modern-input"
+                     [(ngModel)]="weightGrams"
+                     min="10"
+                     step="5">
+            </div>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label-modern">Приём пищи</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-cup-straw input-icon"></i>
+              <select class="modern-select" [(ngModel)]="selectedMealType">
+                <option *ngFor="let type of mealTypes" [value]="type.value">
+                  {{ type.label }}
+                </option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn-add w-100"
+                    (click)="addFoodEntry()"
+                    [disabled]="!selectedProductId || weightGrams <= 0">
+              <i class="bi bi-plus-lg"></i> Добавить
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Скелетон загрузки -->
+    <div *ngIf="loading" class="skeleton-container">
+      <div class="skeleton-header mb-4"></div>
+      <div class="row g-4">
+        <div class="col-lg-5"><div class="skeleton-stat"></div></div>
+        <div class="col-lg-7"><div class="skeleton-macros"></div></div>
+        <div class="col-12"><div class="skeleton-entries"></div></div>
+      </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div *ngIf="dailySummary && !loading" class="animate-fade-up">
+      <div class="row g-4">
+        <!-- Калорийная карточка (большая статистика) -->
+        <div class="col-lg-5">
+          <div class="stat-card-large">
+            <div class="stat-icon-large">
+              <i class="bi bi-fire"></i>
+            </div>
+            <div class="stat-content-large">
+              <span class="stat-label">Потреблено сегодня</span>
+              <div class="stat-value-large">
+                {{ dailySummary.totalCalories | number:'1.0-0' }}
+                <span class="stat-unit">ккал</span>
+              </div>
+              <span class="stat-goal">из {{ dailySummary.caloriesGoal || 2000 }} ккал</span>
+              <div class="progress-modern mt-3">
+                <div class="progress-fill"
+                     [style.width.%]="((dailySummary.totalCalories / (dailySummary.caloriesGoal || 2000)) * 100)"
+                     [style.backgroundColor]="'#4f46e5'">
+                  <span>{{ ((dailySummary.totalCalories / (dailySummary.caloriesGoal || 2000)) * 100) | number:'1.0-0' }}%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- БЖУ карточки -->
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="macro-card macro-protein">
+                <i class="bi bi-egg-fried"></i>
+                <h5>Белки</h5>
+                <h3>{{ dailySummary.totalProtein | number:'1.0-1' }} <span>г</span></h3>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="macro-card macro-fat">
+                <i class="bi bi-droplet"></i>
+                <h5>Жиры</h5>
+                <h3>{{ dailySummary.totalFat | number:'1.0-1' }} <span>г</span></h3>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="macro-card macro-carbs">
+                <i class="bi bi-brightness-alt-high"></i>
+                <h5>Углеводы</h5>
+                <h3>{{ dailySummary.totalCarbs | number:'1.0-1' }} <span>г</span></h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Список записей за сегодня -->
+        <div class="col-12 mt-4">
+          <div class="entries-card">
+            <div class="entries-header">
+              <i class="bi bi-list-check"></i> Записи за сегодня
+              <span class="badge-count">{{ dailySummary?.entries?.length || 0 }}</span>
+            </div>
+            <div class="entries-body">
+              <div *ngIf="!dailySummary?.entries?.length" class="empty-entries">
+                <i class="bi bi-emoji-smile"></i>
+                <p>Пока нет записей. Добавьте первый приём пищи!</p>
+              </div>
+              <div *ngFor="let entry of dailySummary.entries" class="entry-item">
+                <div class="entry-info">
+                  <div class="entry-name">{{ entry.productName }}</div>
+                  <div class="entry-meta">
+                    <span class="meal-badge" [ngClass]="'meal-' + (entry.mealType | lowercase)">
+                      {{ entry.mealType }}
+                    </span>
+                    <span class="entry-weight">{{ entry.weightGrams }} г</span>
+                  </div>
+                </div>
+                <div class="entry-stats">
+                  <div class="entry-calories">
+                    {{ entry.calories | number:'1.0-0' }} <span>ккал</span>
+                  </div>
+                  <div class="entry-nutrients">
+                    <span>Б: {{ entry.protein | number:'1.0-1' }}</span>
+                    <span>Ж: {{ entry.fat | number:'1.0-1' }}</span>
+                    <span>У: {{ entry.carbs | number:'1.0-1' }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

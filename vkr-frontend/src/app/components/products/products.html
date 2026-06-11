@@ -1,0 +1,183 @@
+<div class="products-container">
+  <div class="container mt-4">
+
+    <!-- Современный хедер -->
+    <div class="modern-header mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="title-section">
+          <div class="welcome-badge">
+            <i class="bi bi-box-seam"></i> Справочник
+          </div>
+          <h1 class="gradient-text">Продукты питания</h1>
+          <p class="text-muted mt-2">База продуктов для дневника питания</p>
+        </div>
+        <div class="controls-section d-flex gap-3 align-items-center">
+          <button *ngIf="isAdmin" class="btn-add-product" (click)="showAddForm = !showAddForm">
+            <i class="bi bi-plus-circle"></i> Добавить продукт
+          </button>
+          <div class="search-wrapper">
+            <i class="bi bi-search search-icon"></i>
+            <input type="text"
+                   class="search-input"
+                   placeholder="Поиск продукта..."
+                   [(ngModel)]="searchQuery"
+                   (ngModelChange)="search()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Форма добавления продукта (стеклянная карточка) -->
+    <div *ngIf="showAddForm && isAdmin" class="glass-card mb-5 animate-fade-up">
+      <div class="card-header-modern bg-success-gradient">
+        <i class="bi bi-plus-circle-fill"></i> Новый продукт
+      </div>
+      <div class="card-body-modern">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <label class="form-label-modern">Название продукта</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-input-cursor input-icon"></i>
+              <input type="text" class="modern-input" [(ngModel)]="newProduct.name" placeholder="Например: Куриная грудка">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label-modern">Калории (на 100 г)</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-fire input-icon"></i>
+              <input type="number" class="modern-input" [(ngModel)]="newProduct.caloriesPer100g" placeholder="ккал">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label-modern">Белки (на 100 г)</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-egg-fried input-icon"></i>
+              <input type="number" class="modern-input" [(ngModel)]="newProduct.proteinPer100g" placeholder="г">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label-modern">Жиры (на 100 г)</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-droplet input-icon"></i>
+              <input type="number" class="modern-input" [(ngModel)]="newProduct.fatPer100g" placeholder="г">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label-modern">Углеводы (на 100 г)</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-brightness-alt-high input-icon"></i>
+              <input type="number" class="modern-input" [(ngModel)]="newProduct.carbsPer100g" placeholder="г">
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 d-flex gap-2 justify-content-end">
+          <button class="btn-cancel" (click)="resetAddForm()">Отмена</button>
+          <button class="btn-save" (click)="addNewProduct()">Сохранить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Форма редактирования продукта -->
+    <div *ngIf="editingProduct && isAdmin" class="glass-card mb-5 animate-fade-up">
+      <div class="card-header-modern bg-warning-gradient">
+        <i class="bi bi-pencil-fill"></i> Редактирование: {{ editingProduct.name }}
+      </div>
+      <div class="card-body-modern">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <label class="form-label-modern">Название</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-input-cursor input-icon"></i>
+              <input type="text" class="modern-input" [(ngModel)]="editForm.name">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label-modern">Калории (на 100 г)</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-fire input-icon"></i>
+              <input type="number" class="modern-input" [(ngModel)]="editForm.caloriesPer100g">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label-modern">Белки (на 100 г)</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-egg-fried input-icon"></i>
+              <input type="number" class="modern-input" [(ngModel)]="editForm.proteinPer100g">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label-modern">Жиры (на 100 г)</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-droplet input-icon"></i>
+              <input type="number" class="modern-input" [(ngModel)]="editForm.fatPer100g">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label-modern">Углеводы (на 100 г)</label>
+            <div class="input-icon-wrapper">
+              <i class="bi bi-brightness-alt-high input-icon"></i>
+              <input type="number" class="modern-input" [(ngModel)]="editForm.carbsPer100g">
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 d-flex gap-2 justify-content-end">
+          <button class="btn-cancel" (click)="cancelEdit()">Отмена</button>
+          <button class="btn-save" (click)="updateProduct()">Сохранить изменения</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Скелетоны загрузки -->
+    <div *ngIf="loading" class="skeleton-products">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" *ngFor="let _ of [1,2,3,4,5,6]">
+          <div class="skeleton-product-card"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Список продуктов -->
+    <div class="products-grid animate-fade-up">
+      <ng-container *ngFor="let product of filteredProducts">
+        <div class="product-card" *ngIf="editingProduct?.id !== product.id">
+          <div class="product-badge" *ngIf="product.isCustom">Пользовательский</div>
+          <div class="product-name">{{ product.name }}</div>
+          <div class="product-stats">
+            <div class="stat-item">
+              <i class="bi bi-fire"></i>
+              <span>{{ product.caloriesPer100g }} <small>ккал</small></span>
+            </div>
+            <div class="stat-item">
+              <i class="bi bi-egg-fried"></i>
+              <span>{{ product.proteinPer100g }} <small>г</small></span>
+            </div>
+            <div class="stat-item">
+              <i class="bi bi-droplet"></i>
+              <span>{{ product.fatPer100g }} <small>г</small></span>
+            </div>
+            <div class="stat-item">
+              <i class="bi bi-brightness-alt-high"></i>
+              <span>{{ product.carbsPer100g }} <small>г</small></span>
+            </div>
+          </div>
+          <div class="product-actions" *ngIf="isAdmin">
+            <button class="action-btn edit" (click)="startEdit(product)" title="Редактировать">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="action-btn delete" (click)="deleteProduct(product)" title="Удалить">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Пустое состояние -->
+    <div *ngIf="!loading && filteredProducts.length === 0" class="empty-state glass-card text-center">
+      <i class="bi bi-emoji-frown"></i>
+      <h3>Продукты не найдены</h3>
+      <p>Попробуйте изменить поисковый запрос или добавьте новый продукт.</p>
+    </div>
+
+  </div>
+</div>

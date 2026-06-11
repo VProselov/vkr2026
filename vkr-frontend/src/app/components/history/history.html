@@ -1,0 +1,147 @@
+<div class="nutrition-dashboard">
+  <div class="container">
+    <!-- Hero header with gradient background -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="badge-modern">
+            <i class="bi bi-calendar-check"></i> История питания
+          </div>
+          <h1 class="hero-title">
+            Ваш дневник<br>
+            <span class="gradient-text">ежедневного рациона</span>
+          </h1>
+          <p class="hero-subtitle">Отслеживайте нутриенты и калорийность за любой период</p>
+        </div>
+        <div class="hero-controls">
+          <div class="period-picker">
+            <i class="bi bi-calendar-week"></i>
+            <select class="glass-select" [(ngModel)]="selectedPeriod" (ngModelChange)="onPeriodChange()">
+              <option value="7">Последние 7 дней</option>
+              <option value="14">Последние 14 дней</option>
+              <option value="30">Последние 30 дней</option>
+              <option value="all">Вся история</option>
+            </select>
+          </div>
+          <button class="refresh-btn" (click)="loadHistory()" [class.spinning]="loading">
+            <i class="bi bi-arrow-repeat"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats cards with modern design -->
+    <div *ngIf="!loading && history.length > 0" class="stats-container">
+      <div class="stat-card stat-energy animate-fade-up">
+        <div class="stat-icon">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Общая энергия</span>
+          <span class="stat-value">{{ totalCalories | number:'1.0-0' }}</span>
+          <span class="stat-unit">ккал</span>
+        </div>
+        <div class="stat-progress" style="--progress: 70%"></div>
+      </div>
+      <div class="stat-card stat-protein animate-fade-up" style="animation-delay: 0.1s">
+        <div class="stat-icon">
+          <i class="bi bi-egg-fried"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Белки</span>
+          <span class="stat-value">{{ totalProtein | number:'1.0-1' }}</span>
+          <span class="stat-unit">г</span>
+        </div>
+      </div>
+      <div class="stat-card stat-fat animate-fade-up" style="animation-delay: 0.2s">
+        <div class="stat-icon">
+          <i class="bi bi-droplet-half"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Жиры</span>
+          <span class="stat-value">{{ totalFat | number:'1.0-1' }}</span>
+          <span class="stat-unit">г</span>
+        </div>
+      </div>
+      <div class="stat-card stat-carbs animate-fade-up" style="animation-delay: 0.3s">
+        <div class="stat-icon">
+          <i class="bi bi-brightness-alt-high-fill"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Углеводы</span>
+          <span class="stat-value">{{ totalCarbs | number:'1.0-1' }}</span>
+          <span class="stat-unit">г</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skeleton loading state -->
+    <div *ngIf="loading" class="skeleton-container">
+      <div class="skeleton-stats">
+        <div class="skeleton-card" *ngFor="let _ of [1,2,3,4]"></div>
+      </div>
+      <div class="skeleton-day" *ngFor="let _ of [1,2]">
+        <div class="skeleton-header"></div>
+        <div class="skeleton-entries">
+          <div class="skeleton-entry" *ngFor="let _ of [1,2,3]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline of meals -->
+    <div *ngIf="!loading && history.length > 0" class="timeline">
+      <div *ngFor="let day of history; let i = index" class="day-group animate-fade-up" [style.animation-delay]="0.4 + i * 0.05 + 's'">
+        <div class="day-header">
+          <div class="day-marker">
+            <div class="marker-dot"></div>
+            <div class="marker-line"></div>
+          </div>
+          <div class="day-info">
+            <div class="day-date">{{ day.date | date:'EEEE, d MMMM yyyy' }}</div>
+            <div class="day-summary">
+              <span class="day-total">{{ day.totalCalories | number:'1.0-0' }} ккал</span>
+              <span class="day-meals-count">{{ day.entries.length }} приёма</span>
+            </div>
+          </div>
+        </div>
+        <div class="meals-grid">
+          <div *ngFor="let entry of day.entries" class="meal-card glass-card">
+            <div class="meal-header">
+              <span class="meal-type" [ngClass]="'type-' + (entry.mealType | lowercase)">{{ entry.mealType }}</span>
+              <span class="meal-weight">{{ entry.weightGrams }} г</span>
+            </div>
+            <div class="meal-body">
+              <h4 class="meal-name">{{ entry.productName }}</h4>
+              <div class="meal-calories">
+                <span class="calories-number">{{ entry.calories | number:'1.0-0' }}</span>
+                <span class="calories-label">ккал</span>
+              </div>
+            </div>
+            <div class="meal-nutrients">
+              <div class="nutrient">
+                <i class="bi bi-egg-fried"></i>
+                <span>{{ entry.protein | number:'1.0-1' }} г</span>
+              </div>
+              <div class="nutrient">
+                <i class="bi bi-droplet"></i>
+                <span>{{ entry.fat | number:'1.0-1' }} г</span>
+              </div>
+              <div class="nutrient">
+                <i class="bi bi-brightness-alt-high"></i>
+                <span>{{ entry.carbs | number:'1.0-1' }} г</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div *ngIf="!loading && history.length === 0" class="empty-state glass-card">
+      <i class="bi bi-emoji-smile"></i>
+      <h3>Нет записей</h3>
+      <p>За выбранный период данные отсутствуют. Добавьте приёмы пищи в дневник.</p>
+      <button class="btn-outline-glow" (click)="loadHistory()">Обновить</button>
+    </div>
+  </div>
+</div>
